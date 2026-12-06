@@ -49,7 +49,7 @@ The helper encodes PCM to Opus with FFmpeg and publishes an Opus microphone trac
 
 When the bot leaves, call `Session.LeaveVoice(guildID, update.ConnectionID)` and close the room. When `micup.SessionOptions.OnVoiceLost` reports the same guild and connection, close the room as well. Retry and ownership across processes stay with the application.
 
-To verify delivery against a real local LiveKit server, set `LIVEKIT_TEST_BINARY` and `FFMPEG_TEST_BINARY` and run `go test ./src/voice`.
+To verify delivery against a real local LiveKit server, set `LIVEKIT_TEST_BINARY` and `FFMPEG_TEST_BINARY` and run `go test ./internal/voice`.
 
 A grant is valid for 600 seconds and is only needed to connect. When Micup moves the connection to another region or channel it sends a new grant; set `SessionOptions.OnVoiceGrant` and reconnect the room with it (see [the Gateway guide](gateway.md#voice-channels)).
 

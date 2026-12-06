@@ -198,13 +198,13 @@ The table is generated from the registry. Captured means the payload type is tes
 
 ## How payloads are kept accurate
 
-Payload types live in `src/events`, one file per domain (`guild.go`, `member.go`, `message.go`, …). `registry.go` maps each event name to its type. Tests enforce that:
+Payload types live in `internal/events`, one file per domain (`guild.go`, `member.go`, `message.go`, …). `registry.go` maps each event name to its type. Tests enforce that:
 
 - every name in `gateway.KnownEvents()` has a registered type, and every registered name is known;
-- every event has an anonymized payload in `src/events/testdata` or is listed as uncaptured in `events_test.go`;
+- every event has an anonymized payload in `internal/events/testdata` or is listed as uncaptured in `events_test.go`;
 - every captured payload decodes without error, and key fields are checked per event;
 - this page lists every event with its current type.
 
 The session cache and member inventories decode with the same types through `events.Parse`, which keeps the fields it could read when Micup sends a value of an unexpected type, so one changed field does not drop an event.
 
-To add an event: add the name to `src/gateway/names.go` and `knownEvents`, add the payload type to the right file in `src/events`, register it in `registry.go`, add an alias to the root `events.go`, add a captured payload to `src/events/testdata` (see [Captured Micup payloads](contributing.md#captured-micup-payloads)), then run `go test -run 'TestPublicAPIIsStable|TestEventDocsAreCurrent' -update-api -update-docs .`.
+To add an event: add the name to `internal/gateway/names.go` and `knownEvents`, add the payload type to the right file in `internal/events`, register it in `registry.go`, add an alias to the root `events.go`, add a captured payload to `internal/events/testdata` (see [Captured Micup payloads](contributing.md#captured-micup-payloads)), then run `go test -run 'TestPublicAPIIsStable|TestEventDocsAreCurrent' -update-api -update-docs .`.

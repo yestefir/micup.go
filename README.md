@@ -75,19 +75,19 @@ Applications import only two paths:
 | `github.com/yestefir/micup.go` | Everything: bot setup, REST, Gateway events, sessions, shards, state cache, payload types, errors |
 | `github.com/yestefir/micup.go/voice` | LiveKit room and PCM→Opus publishing (separate so bots without voice skip LiveKit and WebRTC) |
 
-Both are thin facades over `src/`. Code under `src/` can be moved or split without changing these import paths or names; a test fails if a facade gains logic of its own.
+Both are thin facades over `internal/`. Code under `internal/` can be moved or split without changing these import paths or names; a test fails if a facade gains logic of its own.
 
 See [the guides](docs/README.md) for setup, Gateway events, voice publishing, security boundaries, and the [v0.3 → v0.4 migration](docs/migration.md).
 
 ## Repository layout
 
-The implementation lives under `src/`, one package per domain:
+The implementation lives under `internal/`, one package per domain:
 
 ```text
-micup.go       Public facade: package micup
+facade_*.go    Public facade: package micup, grouped by API area
 events.go      Public facade: event names, payload types, event mux
 voice/         Public facade: package voice
-src/
+internal/
   bot/         Entry point: discovery, bot identity, wiring for sessions and shards
   discovery/   /.well-known endpoint discovery and origin checks
   rest/        Authenticated REST client: channels, messages, interactions, users
@@ -98,7 +98,11 @@ src/
   shard/       Guild-to-shard mapping and multi-shard Manager
   model/       Domain types shared by REST and Gateway
   voice/       LiveKit room and PCM-to-Opus publishing
-  internal/    Version, HTTP safety, test fixtures, layer and facade rules
+  anonymize/   Captured payload anonymizer
+  fixture/     Shared Gateway test fixture
+  httpx/       Redirect-safe HTTP client
+  layers/      Package dependency and facade rules
+  version/     Library version
 docs/          User, API, architecture, and contributor guides
 ```
 

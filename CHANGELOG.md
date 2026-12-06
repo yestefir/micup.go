@@ -40,7 +40,7 @@ Notable changes to micup.go are recorded here.
 
 ### Changed
 
-- Package documentation: the `micup` and `voice` packages and every package under `src/` have a `doc.go` that pkg.go.dev shows as the package description, with an overview, examples and limits. Go files otherwise stay free of comments.
+- Package documentation: the `micup` and `voice` packages and every package under `internal/` have a `doc.go` that pkg.go.dev shows as the package description, with an overview, examples and limits. Go files otherwise stay free of comments.
 
 ## [1.1.0] - 2026-11-18
 
@@ -106,7 +106,7 @@ micup.go is used in production by [mitune.net](https://mitune.net), one of the l
 
 ### Added
 
-- `src/events`: a payload type for every known Gateway event, grouped by domain, with a name→type registry. `micup.EventAs[T]` decodes an event and rejects the wrong type; `micup.DecodeEvent` returns the payload as `any` and raw JSON for unknown names.
+- `internal/events`: a payload type for every known Gateway event, grouped by domain, with a name→type registry. `micup.EventAs[T]` decodes an event and rejects the wrong type; `micup.DecodeEvent` returns the payload as `any` and raw JSON for unknown names.
 - `micup.NewEventMux` with `On(name, micup.Listen(fn))`, `HandleRaw` and `HandleAll`. A listener whose type does not match the event panics at registration.
 - New payload types: `Ready`, `GuildCreate`, `GuildUpdate`, `GuildDelete`, `RoleUpdateBulk`, `MembersChunk`, `GuildBan`, `ChannelUpdateBulk`, `ChannelPinsUpdate`, `ReactionRemoveAll`, `ReactionRemoveEmoji`, `PresenceUpdate`, `InviteDelete`, `WebhooksUpdate`, `RateLimited`, `SessionsReplace`, `AuditLogEntryCreate`.
 - Event names seen on Micup: `EventGuildAuditLogEntryCreate`, `EventSessionsReplace` and `EventGatewayRolloutUpdate` (`GatewayRollout`, also `Ready.GatewayRollout`). `micup.KnownEvents()` lists every name.
@@ -169,7 +169,7 @@ micup.go is used in production by [mitune.net](https://mitune.net), one of the l
 
 ### Changed
 
-- The implementation moved into domain packages under `src/`: `bot`, `discovery`, `rest`, `gateway`, `state`, `session`, `shard`, `model` and `voice`. Applications keep importing `github.com/yestefir/micup.go` and `github.com/yestefir/micup.go/voice`, which are now thin facades over `src/`.
+- The implementation moved into domain packages under `internal/`: `bot`, `discovery`, `rest`, `gateway`, `state`, `session`, `shard`, `model` and `voice`. Applications keep importing `github.com/yestefir/micup.go` and `github.com/yestefir/micup.go/voice`, which are now thin facades over `internal/`.
 - Breaking: `micup.Client` is `micup.Bot`; `BotID` is `ID`; REST methods live on `b.REST` and `Client.REST` is `b.REST.Do`. See [the migration guide](docs/migration.md).
 - Breaking: `Bot.NewSession` returns an error; `ShardManagerOptions` is `ShardOptions`; `State.Apply` takes the event name and data.
 - `session` reaches REST only through `micup.ChannelLookup`, and the Gateway adds its own `v` and `encoding` query parameters.
@@ -199,7 +199,7 @@ micup.go is used in production by [mitune.net](https://mitune.net), one of the l
 - Files: `MessageOptions.Files` sends multipart, and `UploadAttachment` runs Micup's presigned single- and multipart upload flow for large files.
 - `MessageOptions` gains `Flags`, `TTS`, `StickerIDs`, `AllowedMentions` and `Attachments`; `Message` gains the full Micup message fields; `MessageCreate` embeds `Message` and adds `ChannelType`, `MentionHere` and `Member`. New message type and flag constants.
 - `micup.NewREST`, `micup.RunGateway`, `micup.NewSession`, `micup.NewShardManager`, `micup.NewState`, `Bot.SessionConfig`, `Bot.Endpoints`, `RESTClient.CurrentUser`, `RESTClient.CurrentApplication`, `CloseError.ResetsSession`, `State.Remember`.
-- Layer and facade tests in `src/internal/layers`, and a shared Gateway test fixture in `src/internal/fixture`.
+- Layer and facade tests in `internal/layers`, and a shared Gateway test fixture in `internal/fixture`.
 - Tests for discovery, the state cache, Gateway option validation, bot wiring and the facades.
 - Buttons: `micup.ActionRow`, `micup.Button`, `NewActionRow`, `PrimaryButton`, `SecondaryButton`, `SuccessButton`, `DangerButton`, `LinkButton`, `Button.WithEmoji`, `Button.WithDisabled`, `DisableButtons`, and style, component type and limit constants. See [Buttons](docs/components.md).
 - `MessageOptions.Components`, `MessageEdit.Components` and `Message.Components`. The client checks row, button, label and custom ID rules before sending.

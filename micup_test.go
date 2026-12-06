@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	micup "github.com/yestefir/micup.go"
-	"github.com/yestefir/micup.go/src/session"
+	"github.com/yestefir/micup.go/internal/session"
 	"github.com/yestefir/micup.go/voice"
 )
 

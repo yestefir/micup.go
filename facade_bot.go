@@ -1,0 +1,23 @@
+package micup
+
+import (
+	"context"
+
+	"github.com/yestefir/micup.go/internal/bot"
+	"github.com/yestefir/micup.go/internal/discovery"
+)
+
+const Version = bot.Version
+
+type (
+	Config = bot.Config
+	Bot    = bot.Bot
+)
+
+func New(ctx context.Context, config Config) (*Bot, error) { return bot.New(ctx, config) }
+
+const DefaultOrigin = discovery.DefaultOrigin
+
+type Endpoints = discovery.Endpoints
+
+const MaxGuildsPerShard = bot.MaxGuildsPerShard

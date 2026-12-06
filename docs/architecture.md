@@ -2,13 +2,13 @@
 
 ## Public facades
 
-Applications import `github.com/yestefir/micup.go` (package `micup`) and, for voice, `github.com/yestefir/micup.go/voice`. These two facades contain only type aliases, constants, variables and one-line forwarding functions that point into `src/`. `TestFacadesOnlyForward` in `src/internal/layers` fails if a facade declares a non-alias type or a function with logic, so behavior always lives in `src/` and the public names stay stable while `src/` is reorganized.
+Applications import `github.com/yestefir/micup.go` (package `micup`) and, for voice, `github.com/yestefir/micup.go/voice`. The root facade is split across `facade_*.go` files by API area, alongside `events.go`; the voice facade lives in `voice/`. Facades contain only type aliases, constants, variables and one-line forwarding functions that point into `internal/`. `TestFacadesOnlyForward` in `internal/layers` fails if a facade declares a non-alias type or a function with logic, so behavior always lives in `internal/` and the public names stay stable while `internal/` is reorganized.
 
-When a `src/` package gains a public name that applications need, add an alias or forwarding function to the facade in the same change.
+When a `internal/` package gains a public name that applications need, add an alias or forwarding function to the facade in the same change.
 
 ## Domain packages
 
-The implementation lives under `src/`. Each directory is one domain with one job, and dependencies point downward:
+The implementation lives under `internal/`. Each directory is one domain with one job, and dependencies point downward:
 
 ```text
 layer 5   bot
@@ -16,7 +16,7 @@ layer 4   shard
 layer 3   session
 layer 2   state
 layer 1   events     rest       discovery
-layer 0   gateway    model      internal/*
+layer 0   gateway    model      support packages
 
 voice     independent; imports no other micup.go package
 ```
@@ -35,9 +35,9 @@ A package imports only packages in lower layers.
 | `shard` | Guild→shard mapping, multi-shard `Manager`, IDENTIFY pacing | `gateway`, `model`, `session` |
 | `bot` | Composition root: discovery, identity, and wiring of the packages above | all of the above |
 | `voice` | LiveKit room and PCM→Opus publishing through FFmpeg | nothing internal |
-| `internal/*` | Version string, redirect-safe HTTP client, shared test fixture, layer test, payload anonymizer | — |
+| `httpx`, `version`, `anonymize`, `fixture`, `layers` | Redirect-safe HTTP, version string, payload anonymizer, shared test fixture, layer test | — |
 
-`src/internal/layers` contains a test that parses every package's imports and fails when a package imports something outside its row. Add a row there when you add a package.
+`internal/layers` contains a test that parses every package's imports and fails when a package imports something outside its row. Add a row there when you add a package.
 
 ## Flow
 
@@ -60,6 +60,6 @@ Applications connect Gateway and voice by handling voice events, pairing the sho
 - A new Gateway behavior that needs connection state belongs in `session/`; protocol-only additions (opcodes, close codes, event names) belong in `gateway/`.
 - A new event payload goes in `events/` beside its domain and is registered in `events/registry.go`; see [Events and typed payloads](events.md#how-payloads-are-kept-accurate). Code that reads a payload uses the `events` type, never a private struct.
 - The facade's `api_test.go` records every public name in `testdata/api.golden`; refresh it with `-update-api` after adding names. Removing a name fails the test.
-- A new domain gets a new directory under `src/` and a row in the layer test.
+- A new domain gets a new directory under `internal/` and a row in the layer test.
 
 Optional member inventories live in `session/member_inventory.go`. The session owns pagination and event reconciliation; application statistics, persistence and worker coordination remain outside the module. See [member inventories](guilds.md#maintained-member-inventories).

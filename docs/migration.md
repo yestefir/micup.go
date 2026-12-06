@@ -1,6 +1,6 @@
 # Migrating from v0.3 to v0.4
 
-The import path stays `github.com/yestefir/micup.go` and most names are unchanged. Internally the code moved into domain packages under `src/`; applications keep importing the root package and `github.com/yestefir/micup.go/voice`.
+The import path stays `github.com/yestefir/micup.go` and most names are unchanged. Internally the code moved into domain packages under `internal/`; applications keep importing the root package and `github.com/yestefir/micup.go/voice`.
 
 | v0.3 | v0.4 |
 |---|---|

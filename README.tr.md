@@ -69,17 +69,17 @@ Uygulamalar yalnızca iki yolu import eder:
 | `github.com/yestefir/micup.go` | Her şey: bot kurulumu, REST, Gateway olayları, session, shard, önbellek, veri tipleri, hatalar |
 | `github.com/yestefir/micup.go/voice` | LiveKit ve PCM→Opus yayını (ses kullanmayan botlar LiveKit/WebRTC derlemesin diye ayrı) |
 
-İkisi de `src/` üzerinde ince bir cephedir. `src/` içindeki dosyalar taşınsa veya bölünse de bu import yolları ve isimler değişmez; cephe kendi mantığını içerirse bir test başarısız olur.
+İkisi de `internal/` üzerinde ince bir cephedir. `internal/` içindeki dosyalar taşınsa veya bölünse de bu import yolları ve isimler değişmez; cephe kendi mantığını içerirse bir test başarısız olur.
 
 ## Klasör yapısı
 
-Uygulama kodu `src/` altında, her domain kendi paketinde:
+Uygulama kodu `internal/` altında, her domain kendi paketinde:
 
 ```text
 micup.go       Public cephe: micup paketi
 events.go      Public cephe: olay adları, veri tipleri, olay yönlendiricisi
 voice/         Public cephe: voice paketi
-src/
+internal/
   bot/         Giriş noktası: keşif, bot kimliği, session ve shard bağlantıları
   discovery/   /.well-known keşfi ve origin doğrulaması
   rest/        Kimlik doğrulamalı REST: kanallar, mesajlar, etkileşimler, kullanıcılar
