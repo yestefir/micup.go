@@ -5,9 +5,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yestefir/micup.go/internal/fixture"
-	"github.com/yestefir/micup.go/internal/model"
-	"github.com/yestefir/micup.go/internal/session"
+	"github.com/yestefir/micup.go/v2/internal/fixture"
+	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/session"
 )
 
 func TestSessionCopiesInitialCustomStatus(t *testing.T) {

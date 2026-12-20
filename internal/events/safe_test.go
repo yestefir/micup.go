@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yestefir/micup.go/internal/gateway"
+	"github.com/yestefir/micup.go/v2/internal/gateway"
 )
 
 func safeLogger(buffer *bytes.Buffer) *slog.Logger {

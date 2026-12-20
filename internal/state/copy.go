@@ -4,7 +4,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/model"
 )
 
 func copyPointer[T any](value *T) *T {

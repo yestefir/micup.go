@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/yestefir/micup.go/internal/gateway"
-	"github.com/yestefir/micup.go/internal/model"
-	"github.com/yestefir/micup.go/internal/state"
+	"github.com/yestefir/micup.go/v2/internal/gateway"
+	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/state"
 )
 
 var (

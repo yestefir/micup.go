@@ -4,7 +4,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/model"
 )
 
 type Cache struct {

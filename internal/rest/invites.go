@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/model"
 )
 
 func (c *Client) Invite(ctx context.Context, code string) (model.Invite, error) {

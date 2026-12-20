@@ -5,21 +5,21 @@
 Use Go 1.26.8 or newer. A bot token is required. The voice package also requires an FFmpeg executable built with `libopus` support.
 
 ```sh
-go get github.com/yestefir/micup.go@v1.4.0
+go get github.com/yestefir/micup.go/v2@v2.0.0
 ```
 
 ## One import
 
 For a complete bot instead of individual snippets, run the [ping example](../examples/README.md). It includes token validation, a typed message handler, and Ctrl+C shutdown.
 
-Everything public is in the root package `github.com/yestefir/micup.go` (package name `micup`). Voice publishing is the only other public package, `github.com/yestefir/micup.go/voice`, kept separate so bots without voice do not build LiveKit and WebRTC. Code under `internal/` is the implementation; its paths may change between releases, so do not import it directly.
+Everything public is in the root package `github.com/yestefir/micup.go/v2` (package name `micup`). Voice publishing is the only other public package, `github.com/yestefir/micup.go/v2/voice`, kept separate so bots without voice do not build LiveKit and WebRTC. Code under `internal/` is the implementation; its paths may change between releases, so do not import it directly.
 
 ## Create a bot
 
 Read the bot token from the environment. Do not put it in source code, command-line arguments, logs, or a checked-in environment file.
 
 ```go
-import micup "github.com/yestefir/micup.go"
+import micup "github.com/yestefir/micup.go/v2"
 
 b, err := micup.New(ctx, micup.Config{
 	Token: os.Getenv("MICUP_BOT_TOKEN"),

@@ -1,3 +1,9 @@
+# Migrating to v2
+
+Change imports from `github.com/yestefir/micup.go` to `github.com/yestefir/micup.go/v2`, and change voice imports to `github.com/yestefir/micup.go/v2/voice`. The previously public `src/...` packages are no longer available; use the root `micup` package or the voice package instead. Install the new module with `go get github.com/yestefir/micup.go/v2@v2.0.0`.
+
+The following historical notes describe the v0.3 to v0.4 migration and use the module paths from those releases.
+
 # Migrating from v0.3 to v0.4
 
 The import path stays `github.com/yestefir/micup.go` and most names are unchanged. Internally the code moved into domain packages under `internal/`; applications keep importing the root package and `github.com/yestefir/micup.go/voice`.

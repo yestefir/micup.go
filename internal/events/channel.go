@@ -1,6 +1,6 @@
 package events
 
-import "github.com/yestefir/micup.go/internal/model"
+import "github.com/yestefir/micup.go/v2/internal/model"
 
 type ChannelUpdateBulk struct {
 	GuildID  string          `json:"guild_id"`

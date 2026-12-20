@@ -1,6 +1,6 @@
 # micup.go
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/yestefir/micup.go.svg)](https://pkg.go.dev/github.com/yestefir/micup.go)
+[![Go Reference](https://pkg.go.dev/badge/github.com/yestefir/micup.go/v2.svg)](https://pkg.go.dev/github.com/yestefir/micup.go/v2)
 [![CI](https://github.com/yestefir/micup.go/actions/workflows/ci.yml/badge.svg)](https://github.com/yestefir/micup.go/actions/workflows/ci.yml)
 
 `micup.go` is a standalone Go client for Micup bots, following the Fluxer API that Micup runs on. It covers:
@@ -29,13 +29,13 @@ The module keeps platform transport separate from application behavior. It does 
 ## Install
 
 ```sh
-go get github.com/yestefir/micup.go@v1.4.0
+go get github.com/yestefir/micup.go/v2@v2.0.0
 ```
 
 ## Quick start
 
 ```go
-import micup "github.com/yestefir/micup.go"
+import micup "github.com/yestefir/micup.go/v2"
 
 b, err := micup.New(ctx, micup.Config{Token: os.Getenv("MICUP_BOT_TOKEN")})
 if err != nil {
@@ -72,8 +72,8 @@ Applications import only two paths:
 
 | Import | Contains |
 |---|---|
-| `github.com/yestefir/micup.go` | Everything: bot setup, REST, Gateway events, sessions, shards, state cache, payload types, errors |
-| `github.com/yestefir/micup.go/voice` | LiveKit room and PCM→Opus publishing (separate so bots without voice skip LiveKit and WebRTC) |
+| `github.com/yestefir/micup.go/v2` | Everything: bot setup, REST, Gateway events, sessions, shards, state cache, payload types, errors |
+| `github.com/yestefir/micup.go/v2/voice` | LiveKit room and PCM→Opus publishing (separate so bots without voice skip LiveKit and WebRTC) |
 
 Both are thin facades over `internal/`. Code under `internal/` can be moved or split without changing these import paths or names; a test fails if a facade gains logic of its own.
 
@@ -114,6 +114,6 @@ Run `make check` before sending a change. CI runs the same checks on Linux, macO
 
 This project is free to use under the [MIT License](LICENSE), including in commercial projects. Keep the copyright and license notice with copies or substantial portions of the software.
 
-The current release is `v1.4.0`. Release history is in [CHANGELOG.md](CHANGELOG.md).
+The current release is `v2.0.0`. Release history is in [CHANGELOG.md](CHANGELOG.md).
 
 `SessionOptions.TrackMembers` / `Session.MemberInventories()`: [maintained member inventories](docs/guilds.md#maintained-member-inventories).

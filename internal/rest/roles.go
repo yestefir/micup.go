@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"unicode/utf8"
 
-	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/model"
 )
 
 func (c *Client) CreateRole(ctx context.Context, guildID string, create model.RoleCreate, options ...RequestOption) (model.Role, error) {

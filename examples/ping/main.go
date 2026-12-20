@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	micup "github.com/yestefir/micup.go"
+	micup "github.com/yestefir/micup.go/v2"
 )
 
 func main() {

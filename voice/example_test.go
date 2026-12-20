@@ -3,7 +3,7 @@ package voice_test
 import (
 	"fmt"
 
-	"github.com/yestefir/micup.go/voice"
+	"github.com/yestefir/micup.go/v2/voice"
 )
 
 func ExampleScaleVolume() {

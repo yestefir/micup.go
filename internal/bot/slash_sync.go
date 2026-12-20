@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yestefir/micup.go/internal/model"
-	"github.com/yestefir/micup.go/internal/rest"
+	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/rest"
 )
 
 // GuildSlashSyncOptions controls concurrency and additional retries after the REST client's retries.

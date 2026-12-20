@@ -11,14 +11,14 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yestefir/micup.go/internal/discovery"
-	"github.com/yestefir/micup.go/internal/gateway"
-	"github.com/yestefir/micup.go/internal/httpx"
-	"github.com/yestefir/micup.go/internal/model"
-	"github.com/yestefir/micup.go/internal/rest"
-	"github.com/yestefir/micup.go/internal/session"
-	"github.com/yestefir/micup.go/internal/shard"
-	"github.com/yestefir/micup.go/internal/version"
+	"github.com/yestefir/micup.go/v2/internal/discovery"
+	"github.com/yestefir/micup.go/v2/internal/gateway"
+	"github.com/yestefir/micup.go/v2/internal/httpx"
+	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/rest"
+	"github.com/yestefir/micup.go/v2/internal/session"
+	"github.com/yestefir/micup.go/v2/internal/shard"
+	"github.com/yestefir/micup.go/v2/internal/version"
 )
 
 const Version = version.Version

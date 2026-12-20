@@ -2,7 +2,7 @@
 
 ## Public facades
 
-Applications import `github.com/yestefir/micup.go` (package `micup`) and, for voice, `github.com/yestefir/micup.go/voice`. The root facade is split across `facade_*.go` files by API area, alongside `events.go`; the voice facade lives in `voice/`. Facades contain only type aliases, constants, variables and one-line forwarding functions that point into `internal/`. `TestFacadesOnlyForward` in `internal/layers` fails if a facade declares a non-alias type or a function with logic, so behavior always lives in `internal/` and the public names stay stable while `internal/` is reorganized.
+Applications import `github.com/yestefir/micup.go/v2` (package `micup`) and, for voice, `github.com/yestefir/micup.go/v2/voice`. The root facade is split across `facade_*.go` files by API area, alongside `events.go`; the voice facade lives in `voice/`. Facades contain only type aliases, constants, variables and one-line forwarding functions that point into `internal/`. `TestFacadesOnlyForward` in `internal/layers` fails if a facade declares a non-alias type or a function with logic, so behavior always lives in `internal/` and the public names stay stable while `internal/` is reorganized.
 
 When a `internal/` package gains a public name that applications need, add an alias or forwarding function to the facade in the same change.
 

@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/yestefir/micup.go/internal/gateway"
+	"github.com/yestefir/micup.go/v2/internal/gateway"
 )
 
 func memberEvent(t *testing.T, name, guildID, userID string, tag any) gateway.Event {

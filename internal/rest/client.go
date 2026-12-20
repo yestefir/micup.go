@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yestefir/micup.go/internal/httpx"
+	"github.com/yestefir/micup.go/v2/internal/httpx"
 )
 
 const (

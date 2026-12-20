@@ -1,8 +1,8 @@
 package micup
 
 import (
-	"github.com/yestefir/micup.go/internal/shard"
-	"github.com/yestefir/micup.go/internal/state"
+	"github.com/yestefir/micup.go/v2/internal/shard"
+	"github.com/yestefir/micup.go/v2/internal/state"
 )
 
 type (

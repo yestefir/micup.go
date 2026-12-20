@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yestefir/micup.go/internal/events"
-	"github.com/yestefir/micup.go/internal/gateway"
-	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/events"
+	"github.com/yestefir/micup.go/v2/internal/gateway"
+	"github.com/yestefir/micup.go/v2/internal/model"
 )
 
 type inventoryGuild struct {

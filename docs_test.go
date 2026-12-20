@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yestefir/micup.go/internal/events"
-	"github.com/yestefir/micup.go/internal/gateway"
+	"github.com/yestefir/micup.go/v2/internal/events"
+	"github.com/yestefir/micup.go/v2/internal/gateway"
 )
 
 var updateDocs = flag.Bool("update-docs", false, "rewrite the generated tables in docs/")

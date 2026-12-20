@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	micup "github.com/yestefir/micup.go"
-	"github.com/yestefir/micup.go/voice"
+	micup "github.com/yestefir/micup.go/v2"
+	"github.com/yestefir/micup.go/v2/voice"
 )
 
 type playback struct {

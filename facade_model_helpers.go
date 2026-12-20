@@ -3,7 +3,7 @@ package micup
 import (
 	"time"
 
-	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/model"
 )
 
 func NewCatalog(fallback string, messages Messages) (*Catalog, error) {

@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/yestefir/micup.go/internal/gateway"
-	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/gateway"
+	"github.com/yestefir/micup.go/v2/internal/model"
 )
 
 func raw(t *testing.T, v any) json.RawMessage {

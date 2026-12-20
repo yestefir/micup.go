@@ -1,4 +1,4 @@
-module github.com/yestefir/micup.go
+module github.com/yestefir/micup.go/v2
 
 go 1.26.8
 

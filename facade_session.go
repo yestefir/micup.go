@@ -1,7 +1,7 @@
 package micup
 
 import (
-	"github.com/yestefir/micup.go/internal/session"
+	"github.com/yestefir/micup.go/v2/internal/session"
 )
 
 type (

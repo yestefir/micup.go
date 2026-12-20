@@ -1,6 +1,6 @@
 package events
 
-import "github.com/yestefir/micup.go/internal/model"
+import "github.com/yestefir/micup.go/v2/internal/model"
 
 type GuildMember struct {
 	model.Member

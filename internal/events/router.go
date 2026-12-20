@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/model"
 )
 
 var ErrNoRoute = errors.New("no route for interaction")

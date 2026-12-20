@@ -9,9 +9,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	micup "github.com/yestefir/micup.go"
-	"github.com/yestefir/micup.go/internal/session"
-	"github.com/yestefir/micup.go/voice"
+	micup "github.com/yestefir/micup.go/v2"
+	"github.com/yestefir/micup.go/v2/internal/session"
+	"github.com/yestefir/micup.go/v2/voice"
 )
 
 func TestFacadeBuildsBotFromOneImport(t *testing.T) {

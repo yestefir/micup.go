@@ -3,9 +3,9 @@ package state
 import (
 	"encoding/json"
 
-	"github.com/yestefir/micup.go/internal/events"
-	"github.com/yestefir/micup.go/internal/gateway"
-	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/v2/internal/events"
+	"github.com/yestefir/micup.go/v2/internal/gateway"
+	"github.com/yestefir/micup.go/v2/internal/model"
 )
 
 func (c *Cache) Apply(name string, data json.RawMessage) *VoiceMove {

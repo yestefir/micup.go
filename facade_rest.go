@@ -1,8 +1,8 @@
 package micup
 
 import (
-	"github.com/yestefir/micup.go/internal/bot"
-	"github.com/yestefir/micup.go/internal/rest"
+	"github.com/yestefir/micup.go/v2/internal/bot"
+	"github.com/yestefir/micup.go/v2/internal/rest"
 )
 
 type (
