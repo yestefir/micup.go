@@ -28,7 +28,23 @@ Use `/echo text:hello` in the configured guild; expect a private `hello` respons
 
 ## Registration and lifecycle
 
-Use a dedicated test bot and guild: starting this program creates or updates the guild command named `echo`. `CreateGuildCommand` leaves differently named commands in place, unlike `SetGuildCommands`, which replaces the complete list. The registration persists after Ctrl+C; remove the `echo` command with `DeleteGuildCommand` when you no longer need it. The example deliberately leaves it registered between runs.
+Use a dedicated test bot and guild: starting this program creates or updates the guild command named `echo`. `RegisterGuildSlashCommands` creates or updates defined commands individually and leaves differently named commands in place. The registration persists after Ctrl+C; remove the `echo` command with `DeleteGuildCommand` when you no longer need it. The example deliberately leaves it registered between runs.
+
+`b.Slash` defines the command, its handler, and its typed option together. `b.HandleSlash`, attached to the event mux, routes command interactions to that handler; the handler checks the guild ID because routing itself is not guild-scoped.
+
+For a bot that owns the **entire** command list in several guilds, replace the single-guild registration call with:
+
+```go
+err := b.SetGuildsSlashCommands(ctx, guildIDs, micup.GuildSlashSyncOptions{
+    Concurrency: 2,
+    MaxRetries:  3,
+})
+if err != nil {
+    return err
+}
+```
+
+Define `guildIDs` as the list of target guild IDs. This sends one bulk request per guild with bounded concurrency and retries 429 responses using `RetryAfter`. It replaces each guild's complete command list, removing commands not defined with `b.Slash` or `b.SlashCommand`; successful guild updates are not rolled back if another fails. `SetGuildSlashCommands` provides the same replacement behavior for one guild. See [command registration](../../docs/commands.md#simple-slash-commands) for details.
 
 Ctrl+C cancels the session and closes the Gateway connection. Guild commands should be available immediately; if `/echo` is missing, check the guild ID and application-command access, and make sure the bot has reached Gateway readiness. The startup log announces that connection is starting, not that it is already ready.
 

@@ -32,23 +32,12 @@ func run() error {
 		return fmt.Errorf("create bot: %w", err)
 	}
 	maxLength := 1000
-	command, err := b.REST.CreateGuildCommand(ctx, b.ApplicationID, guildID, micup.ApplicationCommand{
-		Name:        "echo",
-		Description: "Repeat text privately",
-		Options: []micup.CommandOption{
-			{Type: micup.OptionTypeString, Name: "text", Description: "What to say", Required: true, MaxLength: &maxLength},
-		},
-	})
-	if err != nil {
-		return fmt.Errorf("register echo command: %w", err)
-	}
-	mux := micup.NewEventMux()
-	mux.On(micup.EventInteractionCreate, micup.Listen(func(ctx context.Context, interaction micup.Interaction) error {
-		if !interaction.IsCommand() || interaction.GuildID != guildID {
+	err = b.Slash("echo", "Repeat text privately", func(ctx context.Context, interaction micup.Interaction) error {
+		if interaction.GuildID != guildID {
 			return nil
 		}
 		data, ok := interaction.CommandData()
-		if !ok || data.ID != command.ID {
+		if !ok {
 			return nil
 		}
 		text, ok := data.String("text")
@@ -56,7 +45,17 @@ func run() error {
 			text = "Please provide non-empty text."
 		}
 		return b.REST.RespondToInteraction(ctx, interaction, micup.MessageOptions{Content: text}, true)
-	}))
+	}, micup.CommandOption{
+		Type: micup.OptionTypeString, Name: "text", Description: "What to say", Required: true, MaxLength: &maxLength,
+	})
+	if err != nil {
+		return fmt.Errorf("define echo command: %w", err)
+	}
+	if err := b.RegisterGuildSlashCommands(ctx, guildID); err != nil {
+		return fmt.Errorf("register echo command: %w", err)
+	}
+	mux := micup.NewEventMux()
+	mux.On(micup.EventInteractionCreate, micup.Listen(b.HandleSlash))
 	s, err := b.NewSession(micup.SessionOptions{Handler: micup.Safe(mux.Handle, micup.SafeOptions{Timeout: 30 * time.Second})})
 	if err != nil {
 		return fmt.Errorf("create session: %w", err)
