@@ -7,7 +7,7 @@ import (
 	"runtime/debug"
 	"time"
 
-	"github.com/yestefir/micup.go/v2/internal/gateway"
+	"github.com/yestefir/micup.go/internal/gateway"
 )
 
 type SafeOptions struct {

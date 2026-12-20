@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yestefir/micup.go/v2/internal/fixture"
-	"github.com/yestefir/micup.go/v2/internal/session"
+	"github.com/yestefir/micup.go/internal/fixture"
+	"github.com/yestefir/micup.go/internal/session"
 )
 
 type syncBuffer struct {

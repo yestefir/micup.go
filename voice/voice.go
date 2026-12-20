@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/yestefir/micup.go/v2/internal/voice"
+	"github.com/yestefir/micup.go/internal/voice"
 )
 
 const (

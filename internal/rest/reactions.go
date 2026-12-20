@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 func EmojiString(emoji model.Emoji) string {

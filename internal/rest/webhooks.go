@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"unicode/utf8"
 
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 func (c *Client) CreateWebhook(ctx context.Context, channelID, name string, options ...RequestOption) (model.Webhook, error) {

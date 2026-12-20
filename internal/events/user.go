@@ -1,6 +1,6 @@
 package events
 
-import "github.com/yestefir/micup.go/v2/internal/model"
+import "github.com/yestefir/micup.go/internal/model"
 
 type PresenceUpdate struct {
 	User         model.User          `json:"user"`

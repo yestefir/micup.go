@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yestefir/micup.go/v2/internal/model"
-	"github.com/yestefir/micup.go/v2/internal/rest"
+	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/internal/rest"
 )
 
 func TestGuildSyncConcurrencyAndRetry(t *testing.T) {

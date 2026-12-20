@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yestefir/micup.go/v2/internal/gateway"
-	"github.com/yestefir/micup.go/v2/internal/fixture"
-	"github.com/yestefir/micup.go/v2/internal/model"
-	"github.com/yestefir/micup.go/v2/internal/session"
+	"github.com/yestefir/micup.go/internal/gateway"
+	"github.com/yestefir/micup.go/internal/fixture"
+	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/internal/session"
 )
 
 func TestPendingMemberRequestsEndWhenSessionRunStops(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 func TestMemberAndModerationEndpoints(t *testing.T) {

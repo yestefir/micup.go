@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/yestefir/micup.go/v2/internal/events"
-	"github.com/yestefir/micup.go/v2/internal/gateway"
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/events"
+	"github.com/yestefir/micup.go/internal/gateway"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 var ErrMembersRateLimited = errors.New("Micup rate limited the member request")

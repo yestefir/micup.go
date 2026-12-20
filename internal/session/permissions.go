@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 var ErrVoicePermission = errors.New("the bot lacks permission to join the voice channel")

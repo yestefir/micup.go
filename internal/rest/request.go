@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yestefir/micup.go/v2/internal/version"
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/version"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 const maxAuditReason = 512

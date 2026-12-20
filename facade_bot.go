@@ -3,8 +3,8 @@ package micup
 import (
 	"context"
 
-	"github.com/yestefir/micup.go/v2/internal/bot"
-	"github.com/yestefir/micup.go/v2/internal/discovery"
+	"github.com/yestefir/micup.go/internal/bot"
+	"github.com/yestefir/micup.go/internal/discovery"
 )
 
 const Version = bot.Version

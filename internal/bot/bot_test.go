@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yestefir/micup.go/v2/internal/bot"
-	"github.com/yestefir/micup.go/v2/internal/fixture"
-	"github.com/yestefir/micup.go/v2/internal/shard"
+	"github.com/yestefir/micup.go/internal/bot"
+	"github.com/yestefir/micup.go/internal/fixture"
+	"github.com/yestefir/micup.go/internal/shard"
 )
 
 func platform(t *testing.T, user, application string) string {

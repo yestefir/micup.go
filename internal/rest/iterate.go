@@ -5,7 +5,7 @@ import (
 	"iter"
 	"slices"
 
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 func (c *Client) EachMessage(ctx context.Context, channelID string, initial model.MessageQuery) iter.Seq2[model.Message, error] {

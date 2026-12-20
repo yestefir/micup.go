@@ -4,17 +4,19 @@ Notable changes to micup.go are recorded here.
 
 ## [Unreleased]
 
-## [2.0.0] - 2026-12-20
+## [1.5.0] - 2026-12-20
 
-### Breaking changes
+### Changed
 
-- The Go module path is now `github.com/yestefir/micup.go/v2`. Update root and voice imports to include `/v2`. The former `src/...` packages are no longer public; use the root package or `/v2/voice` instead.
+- The module path remains `github.com/yestefir/micup.go`. The previously public `src/...` packages have moved under `internal/`; use the root package or `/voice` instead.
+- The v2.0.0 release is superseded by v1.5.0. Its tag remains available for existing users, but the `/v2` module is no longer the recommended release line.
 
 ### Added
 
-- Define slash commands and handlers together, register commands individually or in bulk, and sync multiple guilds with bounded concurrency and rate-limit retries.
+- Define slash commands and handlers together, register commands individually or in bulk, and sync guilds with bounded concurrency and rate-limit retries.
 - Embed builder helpers for author names, footer text, and full-width or inline fields.
 - A runnable slash command example using the new registration API.
+
 
 ## [1.4.0] - 2026-11-22
 

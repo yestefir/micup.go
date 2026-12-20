@@ -13,7 +13,7 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/yestefir/micup.go/v2/internal/gateway"
+	"github.com/yestefir/micup.go/internal/gateway"
 )
 
 const (

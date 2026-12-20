@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 type recorded struct {

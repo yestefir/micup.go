@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 func capturedResponse(t *testing.T, name string) []byte {

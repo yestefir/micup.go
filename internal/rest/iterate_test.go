@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 func checkIteratorIDs[T any](t *testing.T, seq iter.Seq2[T, error], id func(T) string, want []string) {

@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strconv"
 
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 func (c *Client) SendMessage(ctx context.Context, channelID, content, replyTo string) (model.Message, error) {

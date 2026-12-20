@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/yestefir/micup.go/v2/internal/gateway"
+	"github.com/yestefir/micup.go/internal/gateway"
 )
 
 func TestMuxDispatchesTypedListeners(t *testing.T) {

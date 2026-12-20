@@ -3,7 +3,7 @@
 //
 // One import gives you the Gateway, a state cache, the REST client, an
 // interaction router and the typed event payloads. Voice lives in the
-// separate github.com/yestefir/micup.go/v2/voice package so bots without voice
+// separate github.com/yestefir/micup.go/voice package so bots without voice
 // do not pull in LiveKit and WebRTC.
 //
 // micup.go keeps platform transport separate from application behavior. It

@@ -13,10 +13,10 @@ Discovery requires REST and Gateway endpoints to use the configured Micup origin
 
 ## Before publishing
 
-1. Keep the GitHub module path in `go.mod`, README install commands, and examples aligned with `github.com/yestefir/micup.go/v2`.
+1. Keep the GitHub module path in `go.mod`, README install commands, and examples aligned with `github.com/yestefir/micup.go`.
 2. Keep the MIT license text and copyright notice with distributed copies.
 3. Search the repository and Git history for credentials and generated local configuration.
 4. Run `make check` (gofmt, vet, build, race tests and the package layer test).
 5. Tag releases only after the exported API and docs agree.
 
-The current release is v2.0.0.
+The current release is v1.5.0.

@@ -11,7 +11,7 @@ if err != nil {
 }
 ```
 
-Connect to the grant with `github.com/yestefir/micup.go/v2/voice` and open an audio track:
+Connect to the grant with `github.com/yestefir/micup.go/voice` and open an audio track:
 
 ```go
 room, err := (voice.LiveKit{FFmpeg: "ffmpeg", TrackName: "My Bot"}).Connect(ctx, voice.Grant{

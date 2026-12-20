@@ -8,10 +8,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/yestefir/micup.go/v2/internal/events"
-	"github.com/yestefir/micup.go/v2/internal/gateway"
-	"github.com/yestefir/micup.go/v2/internal/model"
-	"github.com/yestefir/micup.go/v2/internal/rest"
+	"github.com/yestefir/micup.go/internal/events"
+	"github.com/yestefir/micup.go/internal/gateway"
+	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/internal/rest"
 )
 
 func TestSlashRegistrationAndDispatch(t *testing.T) {

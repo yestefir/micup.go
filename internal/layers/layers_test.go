@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-const module = "github.com/yestefir/micup.go/v2/internal/"
+const module = "github.com/yestefir/micup.go/internal/"
 
 var allowed = map[string][]string{
 	"model":     {},

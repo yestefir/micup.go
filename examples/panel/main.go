@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	micup "github.com/yestefir/micup.go/v2"
+	micup "github.com/yestefir/micup.go"
 )
 
 const countPrefix = "panel:count:"

@@ -4,8 +4,8 @@ import (
 	"context"
 	"sync"
 
-	"github.com/yestefir/micup.go/v2/internal/gateway"
-	"github.com/yestefir/micup.go/v2/internal/model"
+	"github.com/yestefir/micup.go/internal/gateway"
+	"github.com/yestefir/micup.go/internal/model"
 )
 
 type GuildTagChange struct {

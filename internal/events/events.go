@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"sort"
 
-	"github.com/yestefir/micup.go/v2/internal/gateway"
+	"github.com/yestefir/micup.go/internal/gateway"
 )
 
 type payload struct {

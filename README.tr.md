@@ -1,6 +1,6 @@
 # micup.go
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/yestefir/micup.go/v2.svg)](https://pkg.go.dev/github.com/yestefir/micup.go/v2)
+[![Go Reference](https://pkg.go.dev/badge/github.com/yestefir/micup.go.svg)](https://pkg.go.dev/github.com/yestefir/micup.go)
 [![CI](https://github.com/yestefir/micup.go/actions/workflows/ci.yml/badge.svg)](https://github.com/yestefir/micup.go/actions/workflows/ci.yml)
 
 `micup.go`, Micup botları için bağımsız bir Go istemcisidir ve Micup'ın üzerinde çalıştığı Fluxer API'sini izler:
@@ -27,13 +27,13 @@ Micup'taki en büyük müzik botlarından biri olan [mitune.net](https://mitune.
 - Ses yayını için `libopus` destekli FFmpeg
 
 ```sh
-go get github.com/yestefir/micup.go/v2@v2.0.0
+go get github.com/yestefir/micup.go@v1.5.0
 ```
 
 ## Başlangıç
 
 ```go
-import micup "github.com/yestefir/micup.go/v2"
+import micup "github.com/yestefir/micup.go"
 
 b, err := micup.New(ctx, micup.Config{Token: os.Getenv("MICUP_BOT_TOKEN")})
 if err != nil {
@@ -66,8 +66,8 @@ Uygulamalar yalnızca iki yolu import eder:
 
 | Import | İçerik |
 |---|---|
-| `github.com/yestefir/micup.go/v2` | Her şey: bot kurulumu, REST, Gateway olayları, session, shard, önbellek, veri tipleri, hatalar |
-| `github.com/yestefir/micup.go/v2/voice` | LiveKit ve PCM→Opus yayını (ses kullanmayan botlar LiveKit/WebRTC derlemesin diye ayrı) |
+| `github.com/yestefir/micup.go` | Her şey: bot kurulumu, REST, Gateway olayları, session, shard, önbellek, veri tipleri, hatalar |
+| `github.com/yestefir/micup.go/voice` | LiveKit ve PCM→Opus yayını (ses kullanmayan botlar LiveKit/WebRTC derlemesin diye ayrı) |
 
 İkisi de `internal/` üzerinde ince bir cephedir. `internal/` içindeki dosyalar taşınsa veya bölünse de bu import yolları ve isimler değişmez; cephe kendi mantığını içerirse bir test başarısız olur.
 
@@ -101,6 +101,6 @@ Değişiklik göndermeden önce `make check` çalıştırın; CI aynı kontrolle
 
 Proje MIT lisansıyla ücretsiz kullanılabilir. Ticari kullanım, değiştirme ve yeniden dağıtım serbesttir; kopyalarda telif ve lisans bildirimi korunmalıdır. Ayrıntılar [LICENSE](LICENSE) dosyasındadır.
 
-Güncel sürüm `v2.0.0`'dır. Sürüm notları [CHANGELOG.md](CHANGELOG.md) dosyasındadır.
+Güncel sürüm `v1.5.0`'dır. Sürüm notları [CHANGELOG.md](CHANGELOG.md) dosyasındadır.
 
 `SessionOptions.TrackMembers` / `Session.MemberInventories()`: [maintained member inventories](docs/guilds.md#maintained-member-inventories).

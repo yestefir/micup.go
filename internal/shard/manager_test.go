@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yestefir/micup.go/v2/internal/gateway"
-	"github.com/yestefir/micup.go/v2/internal/fixture"
-	"github.com/yestefir/micup.go/v2/internal/model"
-	"github.com/yestefir/micup.go/v2/internal/rest"
-	"github.com/yestefir/micup.go/v2/internal/session"
-	"github.com/yestefir/micup.go/v2/internal/shard"
+	"github.com/yestefir/micup.go/internal/gateway"
+	"github.com/yestefir/micup.go/internal/fixture"
+	"github.com/yestefir/micup.go/internal/model"
+	"github.com/yestefir/micup.go/internal/rest"
+	"github.com/yestefir/micup.go/internal/session"
+	"github.com/yestefir/micup.go/internal/shard"
 )
 
 func base(t *testing.T, p *fixture.Platform) session.Config {

@@ -3,8 +3,8 @@ package micup
 import (
 	"context"
 
-	"github.com/yestefir/micup.go/v2/internal/events"
-	"github.com/yestefir/micup.go/v2/internal/gateway"
+	"github.com/yestefir/micup.go/internal/events"
+	"github.com/yestefir/micup.go/internal/gateway"
 )
 
 const (
