@@ -611,6 +611,7 @@ micup.type.GuildMember
 micup.type.GuildMemberRemove
 micup.type.GuildMembers
 micup.type.GuildQuery
+micup.type.GuildSlashSyncOptions
 micup.type.GuildStickersUpdate
 micup.type.GuildTagChange
 micup.type.GuildUpdate

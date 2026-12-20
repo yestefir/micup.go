@@ -35,3 +35,15 @@ func (e Embed) WithField(name, value string, inline bool) Embed {
 	e.Fields = append(append([]EmbedField(nil), e.Fields...), EmbedField{Name: name, Value: value, Inline: inline})
 	return e
 }
+
+// WithAuthorName sets an author without a link or icon.
+func (e Embed) WithAuthorName(name string) Embed { return e.WithAuthor(name, "", "") }
+
+// WithFooterText sets a footer without an icon.
+func (e Embed) WithFooterText(text string) Embed { return e.WithFooter(text, "") }
+
+// AddField adds a full-width field.
+func (e Embed) AddField(name, value string) Embed { return e.WithField(name, value, false) }
+
+// AddInlineField adds an inline field.
+func (e Embed) AddInlineField(name, value string) Embed { return e.WithField(name, value, true) }

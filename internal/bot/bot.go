@@ -9,15 +9,16 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/yestefir/micup.go/internal/discovery"
 	"github.com/yestefir/micup.go/internal/gateway"
 	"github.com/yestefir/micup.go/internal/httpx"
-	"github.com/yestefir/micup.go/internal/version"
 	"github.com/yestefir/micup.go/internal/model"
 	"github.com/yestefir/micup.go/internal/rest"
 	"github.com/yestefir/micup.go/internal/session"
 	"github.com/yestefir/micup.go/internal/shard"
+	"github.com/yestefir/micup.go/internal/version"
 )
 
 const Version = version.Version
@@ -32,6 +33,8 @@ type Config struct {
 }
 
 type Bot struct {
+	slashMu               sync.RWMutex
+	slashRoutes           []slashRoute
 	REST                  *rest.Client
 	ID                    string
 	ApplicationID         string

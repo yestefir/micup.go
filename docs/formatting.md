@@ -45,3 +45,5 @@ Micup IDs are decimal strings. `micup.SnowflakeTime(id)` returns the creation ti
 ## Permissions
 
 `permissions.String()` and `Names()` list the set flags, `Missing(required)` returns what is lacking (nothing for `ADMINISTRATOR`), and `micup.ParsePermission("BAN_MEMBERS")` reads a name. `micup.ElevatedPermissions` are the bits that need two-factor authentication in guilds with the elevated MFA level.
+
+For common cases, `WithAuthorName("name")` and `WithFooterText("text")` avoid empty URL arguments. `AddField("name", "value")` adds a full-width field; `AddInlineField("name", "value")` adds an inline one. The existing `WithAuthor`, `WithFooter`, and `WithField` methods remain available for full control.

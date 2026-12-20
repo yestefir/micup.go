@@ -10,8 +10,9 @@ import (
 const Version = bot.Version
 
 type (
-	Config = bot.Config
-	Bot    = bot.Bot
+	Config                = bot.Config
+	Bot                   = bot.Bot
+	GuildSlashSyncOptions = bot.GuildSlashSyncOptions
 )
 
 func New(ctx context.Context, config Config) (*Bot, error) { return bot.New(ctx, config) }

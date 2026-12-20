@@ -33,7 +33,7 @@ func eventsTable(t *testing.T) string {
 		if !ok {
 			t.Fatalf("%s has no payload type", name)
 		}
-		captured, _ := filepath.Glob(filepath.Join("src", "events", "testdata", name+".*.json"))
+		captured, _ := filepath.Glob(filepath.Join("internal", "events", "testdata", name+".*.json"))
 		mark := "no"
 		if len(captured) > 0 {
 			mark = "yes"

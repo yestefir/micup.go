@@ -198,3 +198,37 @@ Locales match without regard to case or `_` against `-`. `tr_TR` and `TR` find `
 
 micup.go checks only that a locale key looks like a language tag. Micup decides which locales it accepts, so use the codes it documents.
 
+
+## Simple slash commands
+
+Define a command and its handler together, then register it and attach the listener:
+
+```go
+err := b.Slash("ping", "Reply with pong", func(ctx context.Context, i micup.Interaction) error {
+    return b.REST.RespondToInteraction(ctx, i, micup.MessageOptions{Content: "Pong!"}, false)
+})
+if err != nil { return err }
+if err := b.RegisterGuildSlashCommands(ctx, guildID); err != nil { return err }
+
+mux := micup.NewEventMux()
+mux.On(micup.EventInteractionCreate, micup.Listen(b.HandleSlash))
+// Pass mux.Handle as the session handler and run the session.
+```
+
+Pass `micup.CommandOption` values after the handler for options, or use `b.SlashCommand(command, handler)` for the full `ApplicationCommand` configuration, including localization and permissions. Both validate the definition and reject duplicate names and nil handlers. Define commands before registration. Treat the supplied command and its nested options and maps as immutable afterwards.
+
+`RegisterGlobalSlashCommands(ctx)` registers globally. Both registration methods create or update each defined command individually and leave other commands intact. If one request fails, earlier registrations can already have succeeded; the error identifies the failed command. `HandleSlash` routes command interactions by name, including subcommands, to the command's handler; it ignores autocomplete and other interactions. It does not restrict guilds: check `i.GuildID` in the handler if needed. Attach an `EventRouter` listener separately for autocomplete, components, modals, or more specific subcommand routing.
+
+
+For a single bulk request, use `b.SetGuildSlashCommands(ctx, guildID)` or `b.SetGlobalSlashCommands(ctx)` after defining commands with `Slash`. **These replace the entire command list at that scope**, including commands created elsewhere, and reject an empty definition list. Use the REST `Set...Commands` methods directly to deliberately clear a list. Bulk registration reduces requests per guild but does not eliminate rate limits across guilds; handle `*micup.APIError` and its `RetryAfter` when retries are exhausted, and avoid running many guild syncs concurrently.
+
+To sync several guilds with bounded concurrency and automatic 429 retries:
+
+```go
+err := b.SetGuildsSlashCommands(ctx, guildIDs, micup.GuildSlashSyncOptions{
+    Concurrency: 2,
+    MaxRetries: 3,
+})
+```
+
+Each guild's entire command list is replaced, including commands registered elsewhere. All guild IDs are validated before requests; duplicate IDs are rejected. The same snapshot of definitions is used for every guild. The default is two workers and three additional retries after the REST client's own retry attempts; a negative `MaxRetries` disables the additional retries. A 429 waits for `RetryAfter`, or one second if the server provides no positive delay. The context cancels pending requests and waits. Failures are returned as joined errors containing their guild IDs; successful guild updates are not rolled back. A shared REST client also coordinates global rate limits.

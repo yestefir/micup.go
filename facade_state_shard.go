@@ -1,7 +1,6 @@
 package micup
 
 import (
-	"github.com/yestefir/micup.go/internal/bot"
 	"github.com/yestefir/micup.go/internal/shard"
 	"github.com/yestefir/micup.go/internal/state"
 )
